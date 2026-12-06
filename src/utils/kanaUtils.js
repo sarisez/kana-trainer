@@ -3,10 +3,13 @@ import { LEARNING_CONFIG } from "../config/learning";
 const getRandomItem = (array) =>
   array[Math.floor(Math.random() * array.length)];
 
-export function getRandomSymbol(options, worstWinRateSymbol, leastCorrectSymbol) {
+export function getRandomSymbol(options, stats) {
   const randomValue = Math.floor(Math.random() * 100);
-  
+
   if (randomValue < 20) {
+    if (stats.level === LEARNING_CONFIG.maxLevel)
+      return getRandomItem(options);
+
     const maxLevel = Math.max(...options.map(option => option.level));
 
     return getRandomItem(
@@ -15,11 +18,11 @@ export function getRandomSymbol(options, worstWinRateSymbol, leastCorrectSymbol)
   }
 
   if (randomValue < 35) {
-    return options.find(option => option.symbol === worstWinRateSymbol);
+    return options.find(option => option.symbol === getWorstWinRateSymbol(stats));
   }
 
   if (randomValue < 50) {
-    return options.find(option => option.symbol === leastCorrectSymbol);
+    return options.find(option => option.symbol === getLeastCorrectSymbol(stats));
   }
 
   return getRandomItem(options);
@@ -29,11 +32,11 @@ export function checkAnswer(option, currentSymbol) {
   return option.romaji === currentSymbol.romaji;
 }
 
-export function getNewSymbol(prev, availableOptions, worstWinRateSymbol, leastCorrectSymbol) {
+export function getNewSymbol(prev, availableOptions, stats) {
   let newSymbol;
 
   do {
-    newSymbol = getRandomSymbol(availableOptions, worstWinRateSymbol, leastCorrectSymbol);
+    newSymbol = getRandomSymbol(availableOptions, stats);
   } while (newSymbol === prev);
 
   return newSymbol;
@@ -57,6 +60,7 @@ function getSymbol(stats, compare) {
     .reduce(compare)
     .symbol;
 }
+
 export const getLeastCorrectSymbol = (stats) =>
   getSymbol(stats, (worst, current) =>
     current.correct < worst.correct ? current : worst

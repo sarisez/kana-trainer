@@ -59,7 +59,7 @@ export const katakana = [
 
   { symbol: "ガ", romaji: "ga", level: 11, category: "dakuten" },
   { symbol: "ギ", romaji: "gi", level: 11, category: "dakuten" },
-  { symbol: "ぐ", romaji: "gu", level: 11, category: "dakuten" },
+  { symbol: "グ", romaji: "gu", level: 11, category: "dakuten" },
   { symbol: "ゲ", romaji: "ge", level: 11, category: "dakuten" },
   { symbol: "ゴ", romaji: "go", level: 11, category: "dakuten" },
 

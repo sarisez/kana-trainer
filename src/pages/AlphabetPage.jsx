@@ -10,7 +10,7 @@ function renderAlphabet(filterFn, translitTable) {
     .filter(filterFn)
     .map((hiraganaItem) => {
       const katakanaItem = katakana.find(
-        item => item.romaji === hiraganaItem.romaji
+        item => item.romaji === hiraganaItem.romaji && item.level === hiraganaItem.level
       );
 
       return (

@@ -1,7 +1,7 @@
 import { useState, useMemo, useRef } from "react";
 
 import { LEARNING_CONFIG } from "../config/learning.js";
-import { getRandomSymbol, checkAnswer, getNewSymbol, levelUp, getLeastCorrectSymbol, getWorstWinRateSymbol } from "../utils/kanaUtils";
+import { getRandomSymbol, checkAnswer, getNewSymbol, levelUp } from "../utils/kanaUtils";
 import { hiragana } from "../data/hiragana.js";
 import { katakana } from "../data/katakana.js";
 import { getStats, recordAnswer, saveStats, resetStats } from "../utils/storage.js";
@@ -26,11 +26,7 @@ export function useLearningSession(mode) {
   }, [options, userStats.level]);
 
   const [currentSymbol, setCurrentSymbol] = useState(() =>
-    getRandomSymbol(
-      availableOptions, 
-      getWorstWinRateSymbol(userStats), 
-      getLeastCorrectSymbol(userStats)
-    )
+    getRandomSymbol(availableOptions, userStats)
   );
 
   const timeoutRef = useRef(null);
@@ -85,8 +81,7 @@ export function useLearningSession(mode) {
       setCurrentSymbol((prev) => getNewSymbol(
         prev, 
         availableOptions, 
-        getWorstWinRateSymbol(userStats), 
-        getLeastCorrectSymbol(userStats)
+        userStats
       ));
       setFeedback(null);
     }, 1000);
@@ -107,11 +102,7 @@ export function useLearningSession(mode) {
     setUserStats(initial);
 
     setCurrentSymbol(
-      getRandomSymbol(
-        newAvailableOptions,
-        getWorstWinRateSymbol(initial),
-        getLeastCorrectSymbol(initial)
-      )
+      getRandomSymbol(newAvailableOptions, initial)
     );
   }
 
