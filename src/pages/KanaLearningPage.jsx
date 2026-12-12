@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
 import { LearningSession } from "./LearningSession.jsx";
@@ -13,6 +13,8 @@ export function KanaLearningPage({
   const [searchParams] = useSearchParams();
 
   const searchMode = searchParams.get("mode");
+
+  const [isStatsOpen, setIsStatsOpen] = useState(false);
 
   useEffect(() => {
     if (searchMode !== null && searchMode !== mode) {
@@ -30,6 +32,8 @@ export function KanaLearningPage({
       mode={mode}
       transliteration={transliteration}
       textInputSettings={textInputSettings}
+      isStatsOpen={isStatsOpen}
+      setIsStatsOpen={setIsStatsOpen}
     />
   );
 }

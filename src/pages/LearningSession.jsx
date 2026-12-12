@@ -10,7 +10,7 @@ import { transliterations } from "../data/transliteration/index.js";
 
 import styles from "../styles/pages/KanaLearningPage.module.css";
 
-export function LearningSession({ mode, transliteration, textInputSettings }) {
+export function LearningSession({ mode, transliteration, textInputSettings, isStatsOpen, setIsStatsOpen }) {
 
   const {
     userStats,
@@ -72,7 +72,12 @@ export function LearningSession({ mode, transliteration, textInputSettings }) {
     <>
       <div className={styles.container}>
         <div>
-          <SymbolProgress userStats={userStats} />
+          <SymbolProgress
+            userStats={userStats}
+            isOpen={isStatsOpen}
+            onOpen={() => setIsStatsOpen(true)}
+            onClose={() => setIsStatsOpen(false)}
+          />
         </div>
         <div className={styles.content}>
           <KanaLearningHeader

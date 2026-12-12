@@ -56,24 +56,32 @@ button {
 
   --color-progress-bar: var(--color-text-secondary);
 
+  --color-alphabet-yellow: hsla(44, 100%, 75%, 0.2);
+  --color-alphabet-magenta: hsla(0, 100%, 76%, 0.2);
+  --color-alphabet-cyan: hsla(215, 100%, 77%, 0.2);
+
   --light: 300;
   --medium: 500;
 }
 
 [data-theme="light"] {
-  --color-background: #F5F3FB;
-  --color-surface: #CAC4E9;
-  --color-secondary: #625D73;
+  --color-background: #ddd9f2;
+  --color-surface: #f4f0fe;
+  --color-secondary: #685786;
 
-  --color-primary: #594BA0;
+  --color-primary: #5f49d0;
 
   --color-text: #261F32;
-  --color-text-secondary: #41394F;
+  --color-text-secondary: #766791;
 
-  --color-background-50: hsla(300, 11%, 98%, 0.5);
-  --color-surface-25: hsla(250, 46%, 84%, 0.25);
+  --color-background-50: hsla(250, 49%, 90%, 0.5);
+  --color-surface-25: hsla(257, 88%, 97%, 0.25);
 
   --color-progress-bar: var(--color-background);
+
+  --color-alphabet-yellow: hsla(44, 100%, 92%, 0.9);
+  --color-alphabet-magenta: hsla(0, 100%, 92%, 0.9);
+  --color-alphabet-cyan: hsla(215, 100%, 92%, 0.9);
 }
 
 body {

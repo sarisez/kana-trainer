@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { LEARNING_CONFIG } from "../../config/learning.js";
 import { ProgressBar } from "../ProgressBar/ProgressBar.jsx";
 
@@ -6,9 +5,7 @@ import ArrowRight from "../../assets/icons/ArrowRight.jsx"
 import ArrowLeft from "../../assets/icons/ArrowLeft.jsx"
 import styles from "./SymbolProgress.module.css";
 
-export function SymbolProgress({ userStats }) {
-
-  const [isOpen, setIsOpen] = useState(false);
+export function SymbolProgress({ userStats, isOpen, onOpen, onClose }) {
 
   if (!userStats?.symbols) return null;
 
@@ -32,7 +29,7 @@ export function SymbolProgress({ userStats }) {
   return (
     <>
       {!isOpen && (<button
-        onClick={() => setIsOpen(true)}
+        onClick={onOpen}
         className={styles.openButton}
       >
         <ArrowRight
@@ -82,7 +79,7 @@ export function SymbolProgress({ userStats }) {
               })}
           </div>
           <button
-            onClick={() => setIsOpen(false)}
+            onClick={onClose}
             className={styles.closeButton}
           >
             <ArrowLeft
