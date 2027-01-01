@@ -1,14 +1,14 @@
 import { useState } from "react";
-import { useLanguage } from "../hooks/useLanguage";
+import { useLanguage } from "../../hooks/useLanguage";
 
-import { resetStats, saveStats, getStats } from "../utils/storage";
-import { exportBackup, importBackup } from "../utils/backup";
+import { resetStats, saveStats, getStats } from "../../utils/storage";
+import { exportBackup, importBackup } from "../../utils/backup";
 
-import { Select } from "../components/Select/Select";
-import { ToggleSwitch } from "../components/ToggleSwitch/ToggleSwitch";
-import { ConfirmationDialog } from "../components/ConfirmationDialog/ConfirmationDialog";
+import { Select } from "../../components/Select/Select";
+import { ToggleSwitch } from "../../components/ToggleSwitch/ToggleSwitch";
+import { ConfirmationDialog } from "../../components/ConfirmationDialog/ConfirmationDialog";
 
-import styles from "../styles/pages/SettingsPage.module.css"
+import styles from "./SettingsPage.module.css"
 
 export function SettingsPage({
   isLight, setIsLight,

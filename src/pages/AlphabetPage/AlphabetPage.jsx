@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { useLanguage } from "../hooks/useLanguage";
+import { useLanguage } from "../../hooks/useLanguage";
 
-import { transliterations } from "../data/transliteration";
-import { AlphabetTable } from "../components/AlphabetTable/AlphabetTable";
-import { AlphabetLevels } from "../components/AlphabetLevels/AlphabetLevels";
+import { transliterations } from "../../data/transliteration";
+import { AlphabetTable } from "../../components/AlphabetTable/AlphabetTable";
+import { AlphabetLevels } from "../../components/AlphabetLevels/AlphabetLevels";
 
-import styles from '../styles/pages/AlphabetPage.module.css';
+import styles from './AlphabetPage.module.css';
 
 export function AlphabetPage({ transliteration }) {
 

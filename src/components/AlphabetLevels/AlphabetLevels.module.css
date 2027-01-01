@@ -17,6 +17,7 @@
   background-color: var(--color-background);
   border: 2px solid var(--color-background);
   border-radius: 20px;
+  position: relative;
   
   display: flex;
   flex-direction: row;
@@ -31,10 +32,38 @@
   border-radius: 0px 20px 20px 0px;
   font-size: 24px;
   font-weight: var(--medium);
+  color: var(--color-text);
+  z-index: 1;
 
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.repeat {
+  height: 100%;
+  padding: 0 20px 0 35px;
+  border-radius: 0px 20px 20px 0px;
+  background-color: var(--color-primary);
+  font-weight: var(--regular);
+  color: var(--color-text);
+  position: absolute;
+  left: 90px;
+  top: 50%;
+  transform: translate(-100px, -50%);
+  animation: slideIn 0.75s ease forwards;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-direction: column;
+}
+
+@keyframes slideIn {
+  to {
+    transform: translate(0, -50%);
+  }
 }
 
 .items {
@@ -111,11 +140,17 @@
   .level {
     width: 90px;
   }
+  .repeat {
+    left: 70px;
+  }
 }
 
 @media (max-width: 550px) {
   .level {
     width: 70px;
+  }
+  .repeat {
+    left: 50px;
   }
 }
 

@@ -65,8 +65,8 @@ button {
 }
 
 [data-theme="light"] {
-  --color-background: #ddd9f2;
-  --color-surface: #f4f0fe;
+  --color-background: #faf7ff;
+  --color-surface: #e2ddff;
   --color-secondary: #685786;
 
   --color-primary: #5f49d0;
@@ -74,8 +74,8 @@ button {
   --color-text: #261F32;
   --color-text-secondary: #766791;
 
-  --color-background-50: hsla(250, 49%, 90%, 0.5);
-  --color-surface-25: hsla(257, 88%, 97%, 0.25);
+  --color-background-50: hsla(262, 100%, 98%, 0.5);
+  --color-surface-25: hsla(249, 100%, 93%, 0.25);
 
   --color-progress-bar: var(--color-background);
 

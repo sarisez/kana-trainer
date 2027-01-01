@@ -1,9 +1,9 @@
 import { Navigate, Routes, Route } from 'react-router'
 import { useState, useEffect } from 'react';
 
-import { KanaLearningPage } from './pages/KanaLearningPage'
-import { AlphabetPage } from './pages/AlphabetPage';
-import { SettingsPage } from './pages/SettingsPage.jsx';
+import { KanaLearningPage } from './pages/KanaLearningPage/KanaLearningPage.jsx'
+import { AlphabetPage } from './pages/AlphabetPage/AlphabetPage.jsx';
+import { SettingsPage } from './pages/SettingsPage/SettingsPage.jsx';
 
 import { Menu } from './components/Menu/Menu.jsx';
 

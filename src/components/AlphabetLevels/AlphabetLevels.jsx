@@ -1,10 +1,14 @@
 import clsx from "clsx";
 import { LEARNING_CONFIG } from "../../config/learning";
 
+import { useState, useEffect, useRef } from "react";
+
 import { getStats } from "../../utils/storage";
 
 import { hiragana } from "../../data/hiragana";
 import { katakana } from "../../data/katakana";
+
+import Repeat from "../../assets/icons/Repeat";
 
 import styles from './AlphabetLevels.module.css';
 
@@ -69,9 +73,33 @@ export function AlphabetLevels({ translitTable }) {
     LEARNING_CONFIG.maxLevel - 1
   );
 
+  const [selectedLevel, setSelectedLevel] = useState(null);
+  const containerRef = useRef(null);
+
+  const handleLevelClick = level => {
+    setSelectedLevel(prev => prev === level ? null : level);
+  };
+
+  useEffect(() => {
+    const handleClickOutside = event => {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target)
+      ) {
+        setSelectedLevel(null);
+      }
+    };
+
+    document.addEventListener("pointerdown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("pointerdown", handleClickOutside);
+    };
+  }, []);
+
   return (
     <div className={styles.wrapper}>
-      <div className={styles.container}>
+      <div className={styles.container} ref={containerRef}>
         {Array.from({ length: maxLevel }, (_, index) => {
           const level = index + 1;
 
@@ -84,9 +112,29 @@ export function AlphabetLevels({ translitTable }) {
                 [styles.rowLevel24]: level === 24,
               })}
             >
-              <p className={styles.level}>{level}</p>
+              <button
+                className={styles.level}
+                onClick={() => handleLevelClick(level)}
+              >
+                {level}
+              </button>
 
-              <div className={styles.items}>
+              {selectedLevel === level && (
+                <button className={styles.repeat}>
+                  Повторити
+                  <Repeat
+                    title="Repeat"
+                    titleId="repeat-icon"
+                    width={24}
+                    height={24}
+                  />
+                </button>
+              )}
+
+              <div
+                className={styles.items}
+                onClick={() => setSelectedLevel(null)}
+              >
                 {renderAlphabet(
                   item => item.level === level,
                   translitTable,

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
-import { LearningSession } from "./LearningSession.jsx";
+import { LearningSession } from "../../features/learning/LearningSession";
 
 export function KanaLearningPage({
   mode,
